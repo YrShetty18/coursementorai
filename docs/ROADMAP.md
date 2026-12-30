@@ -13,7 +13,7 @@
 - [x] Real course catalogue with provider links and honest pricing
 - [x] Budget, duration, format and language filters
 - [x] Best-match quiz with explained recommendations
-- [ ] Course detail pages
+- [x] Course detail view
 - [ ] Dark mode
 
 ## v0.4 — Multi-page experience

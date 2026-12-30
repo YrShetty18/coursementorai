@@ -46,7 +46,12 @@ function courseCard(course, extra = "") {
       <p><strong>Skills:</strong> ${course.skills.join(", ")}</p>
       <div class="meta"><span>${course.level}</span><span>${course.duration}</span></div>
       <div class="meta"><span>${course.format}</span><span>${course.language}${course.certificate ? " · Certificate" : ""}</span></div>
-      <a class="course-link" href="${course.url}" target="_blank" rel="noopener noreferrer">View course ↗</a>
+      <div class="card-actions">
+        <button type="button" class="small-button" data-action="details" data-title="${course.title}">Details</button>
+        <button type="button" class="small-button" data-action="save" data-title="${course.title}">Save</button>
+        <button type="button" class="small-button" data-action="compare" data-title="${course.title}">Compare</button>
+        <a class="course-link" href="${course.url}" target="_blank" rel="noopener noreferrer">View course ↗</a>
+      </div>
     </article>`;
 }
 
@@ -201,3 +206,96 @@ if (quizForm) quizForm.addEventListener("submit", (event) => {
 });
 
 if (goalPicker) renderPath("Full-stack developer");
+
+
+/* ---------- v0.5: theme, details, save and compare ---------- */
+const savedKey = "coursementorai-saved";
+const compareKey = "coursementorai-compare";
+const getList = (key) => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
+const setList = (key, list) => localStorage.setItem(key, JSON.stringify(list));
+
+const themeButton = document.createElement("button");
+themeButton.type = "button";
+themeButton.className = "theme-toggle";
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+  localStorage.setItem("coursementorai-theme", theme);
+}
+applyTheme(localStorage.getItem("coursementorai-theme") || "light");
+themeButton.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+document.querySelector(".site-nav")?.append(themeButton);
+
+const modal = document.createElement("div");
+modal.className = "modal-backdrop";
+modal.hidden = true;
+modal.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" type="button" aria-label="Close details">×</button><div id="modal-content"></div></div>`;
+document.body.append(modal);
+const closeModal = () => { modal.hidden = true; };
+modal.addEventListener("click", (event) => { if (event.target === modal || event.target.closest(".modal-close")) closeModal(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
+function openDetails(course) {
+  modal.querySelector("#modal-content").innerHTML = `
+    <span class="badge">${course.category}</span> <span class="badge price">${priceBadge(course)}</span>
+    <h2 id="modal-title">${course.title}</h2>
+    <p class="provider">${course.provider}</p>
+    <p>${course.description}</p>
+    <div class="detail-grid">
+      <p><strong>Level</strong><br>${course.level}</p>
+      <p><strong>Duration</strong><br>${course.duration}</p>
+      <p><strong>Format</strong><br>${course.format}</p>
+      <p><strong>Language</strong><br>${course.language}</p>
+      <p><strong>Certificate</strong><br>${course.certificate ? "Yes" : "No"}</p>
+      <p><strong>Best for</strong><br>${course.goals.join(", ")}</p>
+    </div>
+    <p><strong>Skills:</strong> ${course.skills.join(", ")}</p>
+    <a class="primary-button link-button" href="${course.url}" target="_blank" rel="noopener noreferrer">Open on provider site ↗</a>`;
+  modal.hidden = false;
+  modal.querySelector(".modal-close").focus();
+}
+
+const compareTray = document.createElement("section");
+compareTray.className = "compare-tray";
+compareTray.hidden = true;
+document.body.append(compareTray);
+function renderCompare() {
+  const titles = getList(compareKey);
+  const selected = titles.map((title) => courseByTitle[title]).filter(Boolean);
+  compareTray.hidden = selected.length === 0;
+  if (!selected.length) return;
+  compareTray.innerHTML = `<div class="compare-head"><h2>Compare courses (${selected.length}/3)</h2><button type="button" class="small-button" data-clear-compare>Clear</button></div>
+    <div class="compare-grid">${selected.map((course) => `<article><h3>${course.title}</h3><p>${course.provider}</p><p><strong>${priceBadge(course)}</strong> · ${course.duration}</p><p>${course.level} · ${course.format} · ${course.language}</p><p>${course.certificate ? "Certificate included" : "No certificate"}</p><p><strong>Skills:</strong> ${course.skills.join(", ")}</p></article>`).join("")}</div>`;
+}
+renderCompare();
+
+function refreshActionButtons() {
+  const saved = getList(savedKey);
+  const compared = getList(compareKey);
+  document.querySelectorAll("[data-action]").forEach((button) => {
+    if (button.dataset.action === "save") button.textContent = saved.includes(button.dataset.title) ? "Saved ✓" : "Save";
+    if (button.dataset.action === "compare") button.textContent = compared.includes(button.dataset.title) ? "Comparing ✓" : "Compare";
+  });
+}
+document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-clear-compare]")) { setList(compareKey, []); renderCompare(); refreshActionButtons(); return; }
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  const course = courseByTitle[button.dataset.title];
+  if (!course) return;
+  if (button.dataset.action === "details") openDetails(course);
+  if (button.dataset.action === "save") {
+    const saved = getList(savedKey);
+    setList(savedKey, saved.includes(course.title) ? saved.filter((title) => title !== course.title) : [...saved, course.title]);
+  }
+  if (button.dataset.action === "compare") {
+    const compared = getList(compareKey);
+    if (compared.includes(course.title)) setList(compareKey, compared.filter((title) => title !== course.title));
+    else if (compared.length < 3) setList(compareKey, [...compared, course.title]);
+    else alert("You can compare up to 3 courses. Remove one first.");
+    renderCompare();
+  }
+  refreshActionButtons();
+});
+refreshActionButtons();
