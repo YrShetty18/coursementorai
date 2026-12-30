@@ -73,8 +73,68 @@ input, select {
 .meta { display: flex; justify-content: space-between; color: #64748b; font-size: 14px; }
 .empty { text-align: center; color: #64748b; padding: 48px 0; }
 
+.path-builder {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 36px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+.path-builder h2 { margin: 8px 0; font-size: clamp(26px, 4vw, 38px); }
+.path-builder > div > p:last-child { color: #475569; line-height: 1.6; }
+.goal-picker { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.goal-picker button {
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.goal-picker button:hover, .goal-picker button:focus-visible { border-color: #4f46e5; }
+.goal-picker button.selected { background: #4f46e5; color: white; }
+.path-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+}
+.path-summary strong { color: #161a2d; }
+.path-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.path-step {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+.step-number {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  font-weight: 800;
+}
+.path-step h3 { margin: 2px 0 6px; }
+.path-step p { margin: 0 0 12px; color: #475569; line-height: 1.55; }
+.catalogue-heading { margin: 0 0 18px; font-size: 30px; }
+
 footer { text-align: center; color: #64748b; padding: 28px; }
 
 @media (max-width: 720px) {
   .controls { grid-template-columns: 1fr; }
+  .path-builder { padding: 22px 18px; }
+  .path-summary { flex-direction: column; gap: 4px; }
+  .path-step { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; }
+  .step-number { width: 36px; height: 36px; }
 }

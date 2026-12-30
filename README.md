@@ -2,14 +2,15 @@
 
 CourseMentorAI is an open-source learning-path helper for students. It helps learners discover courses by goal, level and topic, then build a simple study roadmap.
 
-> Status: early rebuild (v0.1). The original project was lost after a laptop format, so this version is being rebuilt in public, step by step.
+> Status: early rebuild (v0.2). The original project was lost after a laptop format, so this version is being rebuilt in public, step by step.
 
 ## Why this project?
 
 Students often do not know what to learn next, which course fits their level, or how to sequence topics. CourseMentorAI aims to turn a goal like "full-stack development" or "AI" into a clear, beginner-friendly path.
 
-## Current features (v0.1)
+## Current features (v0.2)
 
+- Learning-path generator: pick a goal and get ordered steps with the reason for each one
 - Browse a starter catalogue of courses
 - Search courses by keyword
 - Filter by category and level
@@ -18,7 +19,7 @@ Students often do not know what to learn next, which course fits their level, or
 ## Roadmap
 
 - [ ] Course detail pages
-- [ ] Learning-path generator by goal
+- [x] Learning-path generator by goal
 - [ ] User accounts and saved courses
 - [ ] Progress tracking
 - [ ] AI recommendations based on goals and skill level

@@ -14,6 +14,17 @@
   </header>
 
   <main>
+    <section class="path-builder" aria-labelledby="path-heading">
+      <div>
+        <p class="eyebrow">Learning-path generator</p>
+        <h2 id="path-heading">What do you want to become?</h2>
+        <p>Pick a goal and get an ordered path, with the reason for every step.</p>
+      </div>
+      <div id="goal-picker" class="goal-picker" role="group" aria-label="Choose a learning goal"></div>
+      <div id="path-result" aria-live="polite"></div>
+    </section>
+
+    <h2 class="catalogue-heading">Browse all courses</h2>
     <section class="controls" aria-label="Course filters">
       <input id="search" type="search" placeholder="Search courses, topics or skills..." />
       <select id="category">

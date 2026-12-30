@@ -94,4 +94,80 @@ function renderCourses() {
   control.addEventListener("input", renderCourses)
 );
 
+const learningPaths = {
+  "Full-stack developer": [
+    ["HTML & CSS Foundations", "Every web app starts with pages people can see and use."],
+    ["JavaScript Essentials", "JavaScript makes those pages interactive and talks to APIs."],
+    ["SQL & Data Analysis", "Real apps store data, so databases come before backend frameworks."],
+    ["DSA in Python", "Interview preparation runs alongside building projects."],
+  ],
+  "AI engineer": [
+    ["Python for AI", "Python and its data libraries are the foundation for ML work."],
+    ["SQL & Data Analysis", "Models are only as good as the data you can query and clean."],
+    ["Machine Learning Basics", "Now train and evaluate your first real models."],
+    ["DSA in Python", "Strong problem solving helps in AI interviews and system design."],
+  ],
+  "Placement-ready in DSA": [
+    ["DSA in Python", "Core patterns first: arrays, strings, recursion, trees and graphs."],
+    ["JavaScript Essentials", "A second language makes you flexible for web-based interview rounds."],
+    ["SQL & Data Analysis", "SQL questions appear in almost every placement test."],
+  ],
+  "Data analyst": [
+    ["SQL & Data Analysis", "Querying data is the core daily skill of an analyst."],
+    ["Python for AI", "Python lets you clean, analyse and visualise larger datasets."],
+    ["Machine Learning Basics", "Prediction basics help you move from reports to insights."],
+  ],
+};
+
+const goalPicker = document.querySelector("#goal-picker");
+const pathResult = document.querySelector("#path-result");
+const courseByTitle = Object.fromEntries(courses.map((course) => [course.title, course]));
+
+function renderPath(goal) {
+  const steps = learningPaths[goal];
+  const totalWeeks = steps.reduce(
+    (sum, [title]) => sum + Number.parseInt(courseByTitle[title].duration, 10),
+    0
+  );
+
+  goalPicker.querySelectorAll("button").forEach((button) => {
+    const selected = button.dataset.goal === goal;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  pathResult.innerHTML = `
+    <div class="path-summary">
+      <strong>${goal}</strong>
+      <span>${steps.length} steps · about ${totalWeeks} weeks</span>
+    </div>
+    <ol class="path-steps">
+      ${steps
+        .map(([title, why], index) => {
+          const course = courseByTitle[title];
+          return `
+            <li class="path-step">
+              <span class="step-number">${index + 1}</span>
+              <div>
+                <h3>${course.title}</h3>
+                <p>${why}</p>
+                <div class="meta"><span>${course.level}</span><span>${course.duration}</span></div>
+              </div>
+            </li>`;
+        })
+        .join("")}
+    </ol>`;
+}
+
+Object.keys(learningPaths).forEach((goal) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = goal;
+  button.dataset.goal = goal;
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", () => renderPath(goal));
+  goalPicker.append(button);
+});
+
 renderCourses();
+renderPath("Full-stack developer");
