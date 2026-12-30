@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CourseMentorAI logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#g)"/>
+  <path d="M256 118 L430 196 L256 274 L82 196 Z" fill="#ffffff"/>
+  <path d="M150 238 V330 C150 374 198 404 256 404 C314 404 362 374 362 330 V238 L256 286 Z" fill="#e0e7ff"/>
+  <path d="M430 196 V306" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="430" cy="336" r="24" fill="#facc15"/>
+  <path d="M196 352 L238 394 L326 306" fill="none" stroke="#4f46e5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

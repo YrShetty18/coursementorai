@@ -74,9 +74,12 @@ function renderCourses() {
     : `<p class="empty">No courses match those filters yet. Try widening your budget or duration.</p>`;
 }
 
-[search, category, level, budget, duration, format, language, sort].forEach((control) =>
-  control.addEventListener("input", renderCourses)
-);
+if (grid) {
+  [search, category, level, budget, duration, format, language, sort].forEach((control) =>
+    control.addEventListener("input", renderCourses)
+  );
+  renderCourses();
+}
 
 /* ---------- Learning paths (real courses, ordered) ---------- */
 const learningPaths = {
@@ -145,7 +148,7 @@ function renderPath(goal) {
     </ol>`;
 }
 
-Object.keys(learningPaths).forEach((goal) => {
+if (goalPicker) Object.keys(learningPaths).forEach((goal) => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = goal;
@@ -173,7 +176,7 @@ function scoreCourse(course, answers) {
   return { course, score: Math.min(score, 100), reasons };
 }
 
-quizForm.addEventListener("submit", (event) => {
+if (quizForm) quizForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const answers = {
     goal: document.querySelector("#quiz-goal").value,
@@ -197,5 +200,4 @@ quizForm.addEventListener("submit", (event) => {
   quizResult.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-renderCourses();
-renderPath("Full-stack developer");
+if (goalPicker) renderPath("Full-stack developer");

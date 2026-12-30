@@ -3,145 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseMentorAI — Find the right course for your goal</title>
-  <meta name="description" content="Real courses matched to your goal, level, budget and time. Free and paid options compared honestly." />
+  <title>Home · CourseMentorAI</title>
+  <meta name="description" content="Real courses matched to your goal, level, budget and time." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="src/styles.css" />
 </head>
 <body>
-  <header class="hero">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42" /><span>CourseMentor<strong>AI</strong></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="quiz.html">Best Match</a><a href="paths.html">Learning Paths</a><a href="courses.html">Courses</a><a href="about.html">About</a></nav>
+  </header>
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.svg" alt="CourseMentorAI logo" width="128" height="128" />
     <p class="eyebrow">Open-source learning mentor</p>
     <h1>CourseMentorAI</h1>
     <p>Real courses you can actually join, matched to your goal, level, budget and time — not a fake catalogue.</p>
-  </header>
-
+    <div class="hero-actions">
+      <a class="primary-button link-button" href="quiz.html">Find my best match</a>
+      <a class="secondary-button" href="courses.html">Browse real courses</a>
+    </div>
+  </section>
   <main>
-    <section class="path-builder" aria-labelledby="quiz-heading">
-      <div>
-        <p class="eyebrow">Best-match quiz</p>
-        <h2 id="quiz-heading">Tell us about yourself</h2>
-        <p>Answer six quick questions and we will rank real courses for you, with the reason for every match.</p>
-      </div>
-      <form id="quiz" class="quiz">
-        <label>I want to become
-          <select id="quiz-goal">
-            <option>Full-stack developer</option>
-            <option>AI engineer</option>
-            <option>Placement-ready in DSA</option>
-            <option>Data analyst</option>
-            <option>App developer</option>
-            <option>Cybersecurity analyst</option>
-          </select>
-        </label>
-        <label>My current level
-          <select id="quiz-level">
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-          </select>
-        </label>
-        <label>My budget
-          <select id="quiz-budget">
-            <option value="0">Free only</option>
-            <option value="500">Up to ₹500</option>
-            <option value="2000">Up to ₹2,000</option>
-            <option value="100000">Any budget</option>
-          </select>
-        </label>
-        <label>Hours I can study per week
-          <select id="quiz-hours">
-            <option value="3">About 3 hours</option>
-            <option value="5" selected>About 5 hours</option>
-            <option value="10">About 10 hours</option>
-            <option value="20">20+ hours</option>
-          </select>
-        </label>
-        <label>I learn best by
-          <select id="quiz-format">
-            <option>Video</option>
-            <option>Interactive</option>
-            <option>Reading</option>
-          </select>
-        </label>
-        <label>Preferred language
-          <select id="quiz-language">
-            <option>Any</option>
-            <option>English</option>
-            <option>Hindi</option>
-          </select>
-        </label>
-        <button type="submit" class="primary-button">Find my best matches</button>
-      </form>
-      <div id="quiz-result" aria-live="polite"></div>
+    <section class="feature-grid" aria-label="What CourseMentorAI does">
+      <a class="feature-card" href="quiz.html"><span>01</span><h2>Best-match quiz</h2><p>Answer six questions about your goal, level, budget, time, style and language. Get your top 3 courses with reasons.</p><strong>Take the quiz →</strong></a>
+      <a class="feature-card" href="paths.html"><span>02</span><h2>Learning paths</h2><p>Ordered real courses for full-stack, AI, DSA, data, app development and cybersecurity.</p><strong>See the paths →</strong></a>
+      <a class="feature-card" href="courses.html"><span>03</span><h2>Honest catalogue</h2><p>18 real courses with provider links, free/paid pricing, duration, format, language and certificate details.</p><strong>Browse courses →</strong></a>
     </section>
-
-    <section class="path-builder" aria-labelledby="path-heading">
-      <div>
-        <p class="eyebrow">Learning-path generator</p>
-        <h2 id="path-heading">What do you want to become?</h2>
-        <p>Pick a goal and get an ordered path of real courses, with the reason for every step.</p>
-      </div>
-      <div id="goal-picker" class="goal-picker" role="group" aria-label="Choose a learning goal"></div>
-      <div id="path-result" aria-live="polite"></div>
+    <section class="path-builder">
+      <p class="eyebrow">Why this exists</p>
+      <h2>Students don’t need more courses. They need the right next course.</h2>
+      <p>CourseMentorAI is built in public by a CSE student who lost his original project in a laptop format and rebuilt it openly — so other students can choose with clarity instead of confusion.</p>
+      <a class="course-link" href="about.html">Read the story →</a>
     </section>
-
-    <h2 class="catalogue-heading">Browse real courses</h2>
-    <section class="controls" aria-label="Course filters">
-      <input id="search" type="search" placeholder="Search courses, providers or skills..." />
-      <select id="category" aria-label="Category">
-        <option value="all">All fields</option>
-        <option value="Full-stack">Full-stack</option>
-        <option value="AI">AI</option>
-        <option value="DSA">DSA</option>
-        <option value="Data">Data</option>
-        <option value="App development">App development</option>
-        <option value="Cybersecurity">Cybersecurity</option>
-      </select>
-      <select id="level" aria-label="Level">
-        <option value="all">All levels</option>
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Advanced">Advanced</option>
-      </select>
-      <select id="budget" aria-label="Budget">
-        <option value="all">Any budget</option>
-        <option value="0">Free only</option>
-        <option value="500">Up to ₹500</option>
-        <option value="2000">Up to ₹2,000</option>
-      </select>
-      <select id="duration" aria-label="Duration">
-        <option value="all">Any duration</option>
-        <option value="10">Under 10 hours</option>
-        <option value="60">Under 60 hours</option>
-        <option value="150">Under 150 hours</option>
-      </select>
-      <select id="format" aria-label="Format">
-        <option value="all">Any format</option>
-        <option value="Video">Video</option>
-        <option value="Interactive">Interactive</option>
-        <option value="Reading">Reading</option>
-      </select>
-      <select id="language" aria-label="Language">
-        <option value="all">Any language</option>
-        <option value="English">English</option>
-        <option value="Hindi">Hindi</option>
-      </select>
-      <select id="sort" aria-label="Sort">
-        <option value="recommended">Sort: Recommended</option>
-        <option value="price-low">Price: Low to high</option>
-        <option value="price-high">Price: High to low</option>
-        <option value="duration-short">Duration: Shortest first</option>
-        <option value="duration-long">Duration: Longest first</option>
-      </select>
-    </section>
-
-    <p id="result-count" class="result-count"></p>
-    <section id="course-grid" class="grid" aria-live="polite"></section>
   </main>
-
   <footer>
-    <p>Built in public by Yashas Raj Shetty. Course prices checked 30 Dec 2026 — always confirm on the provider site. Contributions welcome.</p>
+    <img src="assets/logo.svg" alt="" width="36" height="36" />
+    <p><strong>CourseMentorAI</strong> — real courses, honest guidance.</p>
+    <p>© 2026 Yashas Raj Shetty. CourseMentorAI name and logo are project brand assets; code is open source under the MIT Licence. Course names and trademarks belong to their providers. Prices checked 30 Dec 2026 — always confirm on the provider site.</p>
   </footer>
-
   <script src="src/app.js"></script>
 </body>
 </html>

@@ -16,12 +16,16 @@
 - [ ] Course detail pages
 - [ ] Dark mode
 
-## v0.4 — Compare, save and plan
+## v0.4 — Multi-page experience
+- [x] Separate Home, Best Match, Learning Paths, Courses and About pages
+- [x] CourseMentorAI logo, navigation and brand footer
+
+## v0.5 — Compare, save and plan
 - [ ] Compare 2–3 courses side by side
 - [ ] Save a shortlist
 - [ ] Weekly study plan from hours-per-week and deadline
 
-## v0.5 — Accounts and progress
+## v0.6 — Accounts and progress
 - [ ] Authentication
 - [ ] Saved courses
 - [ ] Progress tracking

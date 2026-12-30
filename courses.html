@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses · CourseMentorAI</title>
+  <meta name="description" content="Browse and filter 18 real courses by budget, duration, format and language." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42" /><span>CourseMentor<strong>AI</strong></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="quiz.html">Best Match</a><a href="paths.html">Learning Paths</a><a href="courses.html" class="active" aria-current="page">Courses</a><a href="about.html">About</a></nav>
+  </header>
+  <main>
+    <h2 class="catalogue-heading">Browse real courses</h2>
+    <p class="page-intro">Filter by field, level, budget, duration, format and language. Sort by price or duration. Every course links to its real provider page.</p>
+    <section class="controls" aria-label="Course filters">
+      <input id="search" type="search" placeholder="Search courses, providers or skills..." />
+      <select id="category" aria-label="Category"><option value="all">All fields</option><option value="Full-stack">Full-stack</option><option value="AI">AI</option><option value="DSA">DSA</option><option value="Data">Data</option><option value="App development">App development</option><option value="Cybersecurity">Cybersecurity</option></select>
+      <select id="level" aria-label="Level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select>
+      <select id="budget" aria-label="Budget"><option value="all">Any budget</option><option value="0">Free only</option><option value="500">Up to ₹500</option><option value="2000">Up to ₹2,000</option></select>
+      <select id="duration" aria-label="Duration"><option value="all">Any duration</option><option value="10">Under 10 hours</option><option value="60">Under 60 hours</option><option value="150">Under 150 hours</option></select>
+      <select id="format" aria-label="Format"><option value="all">Any format</option><option value="Video">Video</option><option value="Interactive">Interactive</option><option value="Reading">Reading</option></select>
+      <select id="language" aria-label="Language"><option value="all">Any language</option><option value="English">English</option><option value="Hindi">Hindi</option></select>
+      <select id="sort" aria-label="Sort"><option value="recommended">Sort: Recommended</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="duration-short">Duration: Shortest first</option><option value="duration-long">Duration: Longest first</option></select>
+    </section>
+    <p id="result-count" class="result-count"></p>
+    <section id="course-grid" class="grid" aria-live="polite"></section>
+  </main>
+  <footer>
+    <img src="assets/logo.svg" alt="" width="36" height="36" />
+    <p><strong>CourseMentorAI</strong> — real courses, honest guidance.</p>
+    <p>© 2026 Yashas Raj Shetty. CourseMentorAI name and logo are project brand assets; code is open source under the MIT Licence. Course names and trademarks belong to their providers. Prices checked 30 Dec 2026 — always confirm on the provider site.</p>
+  </footer>
+  <script src="src/app.js"></script>
+</body>
+</html>
