@@ -6,16 +6,27 @@
 - [x] Search and filters
 
 ## v0.2 — Learning paths
-- [ ] Goal picker (full-stack, AI, DSA, data)
-- [ ] Ordered roadmap view
-- [ ] Course detail pages
+- [x] Goal picker (full-stack, AI, DSA, data)
+- [x] Ordered roadmap view
 
-## v0.3 — Accounts and progress
+## v0.3 — Real courses and best-match quiz
+- [x] Real course catalogue with provider links and honest pricing
+- [x] Budget, duration, format and language filters
+- [x] Best-match quiz with explained recommendations
+- [ ] Course detail pages
+- [ ] Dark mode
+
+## v0.4 — Compare, save and plan
+- [ ] Compare 2–3 courses side by side
+- [ ] Save a shortlist
+- [ ] Weekly study plan from hours-per-week and deadline
+
+## v0.5 — Accounts and progress
 - [ ] Authentication
 - [ ] Saved courses
 - [ ] Progress tracking
 
 ## v1.0 — AI mentor
-- [ ] Skill-level quiz
+- [ ] Skill-gap check
 - [ ] Personalised recommendations
-- [ ] Weekly study plan generator
+- [ ] Project checkpoints after each course

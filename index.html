@@ -3,42 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseMentorAI</title>
+  <title>CourseMentorAI — Find the right course for your goal</title>
+  <meta name="description" content="Real courses matched to your goal, level, budget and time. Free and paid options compared honestly." />
   <link rel="stylesheet" href="src/styles.css" />
 </head>
 <body>
   <header class="hero">
     <p class="eyebrow">Open-source learning mentor</p>
     <h1>CourseMentorAI</h1>
-    <p>Find the right course for your goal and level, then build your learning path step by step.</p>
+    <p>Real courses you can actually join, matched to your goal, level, budget and time — not a fake catalogue.</p>
   </header>
 
   <main>
+    <section class="path-builder" aria-labelledby="quiz-heading">
+      <div>
+        <p class="eyebrow">Best-match quiz</p>
+        <h2 id="quiz-heading">Tell us about yourself</h2>
+        <p>Answer six quick questions and we will rank real courses for you, with the reason for every match.</p>
+      </div>
+      <form id="quiz" class="quiz">
+        <label>I want to become
+          <select id="quiz-goal">
+            <option>Full-stack developer</option>
+            <option>AI engineer</option>
+            <option>Placement-ready in DSA</option>
+            <option>Data analyst</option>
+            <option>App developer</option>
+            <option>Cybersecurity analyst</option>
+          </select>
+        </label>
+        <label>My current level
+          <select id="quiz-level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <label>My budget
+          <select id="quiz-budget">
+            <option value="0">Free only</option>
+            <option value="500">Up to ₹500</option>
+            <option value="2000">Up to ₹2,000</option>
+            <option value="100000">Any budget</option>
+          </select>
+        </label>
+        <label>Hours I can study per week
+          <select id="quiz-hours">
+            <option value="3">About 3 hours</option>
+            <option value="5" selected>About 5 hours</option>
+            <option value="10">About 10 hours</option>
+            <option value="20">20+ hours</option>
+          </select>
+        </label>
+        <label>I learn best by
+          <select id="quiz-format">
+            <option>Video</option>
+            <option>Interactive</option>
+            <option>Reading</option>
+          </select>
+        </label>
+        <label>Preferred language
+          <select id="quiz-language">
+            <option>Any</option>
+            <option>English</option>
+            <option>Hindi</option>
+          </select>
+        </label>
+        <button type="submit" class="primary-button">Find my best matches</button>
+      </form>
+      <div id="quiz-result" aria-live="polite"></div>
+    </section>
+
     <section class="path-builder" aria-labelledby="path-heading">
       <div>
         <p class="eyebrow">Learning-path generator</p>
         <h2 id="path-heading">What do you want to become?</h2>
-        <p>Pick a goal and get an ordered path, with the reason for every step.</p>
+        <p>Pick a goal and get an ordered path of real courses, with the reason for every step.</p>
       </div>
       <div id="goal-picker" class="goal-picker" role="group" aria-label="Choose a learning goal"></div>
       <div id="path-result" aria-live="polite"></div>
     </section>
 
-    <h2 class="catalogue-heading">Browse all courses</h2>
+    <h2 class="catalogue-heading">Browse real courses</h2>
     <section class="controls" aria-label="Course filters">
-      <input id="search" type="search" placeholder="Search courses, topics or skills..." />
-      <select id="category">
-        <option value="all">All categories</option>
+      <input id="search" type="search" placeholder="Search courses, providers or skills..." />
+      <select id="category" aria-label="Category">
+        <option value="all">All fields</option>
         <option value="Full-stack">Full-stack</option>
         <option value="AI">AI</option>
         <option value="DSA">DSA</option>
         <option value="Data">Data</option>
+        <option value="App development">App development</option>
+        <option value="Cybersecurity">Cybersecurity</option>
       </select>
-      <select id="level">
+      <select id="level" aria-label="Level">
         <option value="all">All levels</option>
         <option value="Beginner">Beginner</option>
         <option value="Intermediate">Intermediate</option>
         <option value="Advanced">Advanced</option>
+      </select>
+      <select id="budget" aria-label="Budget">
+        <option value="all">Any budget</option>
+        <option value="0">Free only</option>
+        <option value="500">Up to ₹500</option>
+        <option value="2000">Up to ₹2,000</option>
+      </select>
+      <select id="duration" aria-label="Duration">
+        <option value="all">Any duration</option>
+        <option value="10">Under 10 hours</option>
+        <option value="60">Under 60 hours</option>
+        <option value="150">Under 150 hours</option>
+      </select>
+      <select id="format" aria-label="Format">
+        <option value="all">Any format</option>
+        <option value="Video">Video</option>
+        <option value="Interactive">Interactive</option>
+        <option value="Reading">Reading</option>
+      </select>
+      <select id="language" aria-label="Language">
+        <option value="all">Any language</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="recommended">Sort: Recommended</option>
+        <option value="price-low">Price: Low to high</option>
+        <option value="price-high">Price: High to low</option>
+        <option value="duration-short">Duration: Shortest first</option>
+        <option value="duration-long">Duration: Longest first</option>
       </select>
     </section>
 
@@ -47,7 +139,7 @@
   </main>
 
   <footer>
-    <p>Built in public by Yashas Raj Shetty. Contributions welcome.</p>
+    <p>Built in public by Yashas Raj Shetty. Course prices checked 30 Dec 2026 — always confirm on the provider site. Contributions welcome.</p>
   </footer>
 
   <script src="src/app.js"></script>
